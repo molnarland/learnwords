@@ -3,6 +3,8 @@ const router = require('express').Router();
 const Labels = require('../../database/Label');
 const labels = new Labels();
 
+const checkId = require('../../middleware/checkId');
+
 
 router.route('/')
     .get(async (req, res, next) =>
@@ -44,7 +46,7 @@ router.route('/')
 			res.send(false);
 		}
 	})
-    .delete(async (req, res, next) =>
+    .delete(checkId, async (req, res, next) =>
 	{
 		const id = req.body.id;
 

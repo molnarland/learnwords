@@ -5,6 +5,8 @@ const fs = require('fs');
 const Words = require('../../database/Word');
 const words = new Words();
 
+const checkId = require('../../middleware/checkId');
+
 router.route('/')
     .get(async (req, res, next) =>
     {
@@ -22,7 +24,7 @@ router.route('/')
 
 		res.send({ success: true, insertedId: result.insertedId, userId });
 	})
-    .put(async (req, res, next) =>
+    .put(checkId, async (req, res, next) =>
     {
         const body = req.body;
 
@@ -41,7 +43,7 @@ router.route('/')
 
         res.send(true);
     })
-    .delete(async (req, res, next) =>
+    .delete(checkId, async (req, res, next) =>
     {
         const id = req.body.id;
 
