@@ -1,11 +1,10 @@
 const {src, dest, watch} = require('gulp');
-const sass = require('gulp-sass');
+const sass = require('gulp-sass')(require('sass'));
 const webpack = require('webpack-stream');
 const notify = require('gulp-notify');
-const sourcemaps = require('gulp-sourcemaps');
 // const TerserWebpackPlugin = require('terser-webpack-plugin');
 	const cssUglify = require('gulp-clean-css');
-	const util = require('gulp-util');
+	const args = require('minimist')(process.argv.slice(2));
 	const autoprefixer = require('gulp-autoprefixer');
 	const deleteFile = require('gulp-delete-file');
 
@@ -23,7 +22,7 @@ const webpackObjectMaker = function (entry, outputFileName) {
                     test: /\.js$/,
                     exclude: /node_modules/,
                     loader: 'babel-loader',
-                    query: {
+                    options: {
                         presets: ['@babel/preset-env'],
                       plugins: ['@babel/plugin-transform-runtime']
                     },
@@ -31,11 +30,12 @@ const webpackObjectMaker = function (entry, outputFileName) {
             ]
         },
         // plugins: [
-        //     (util.env.type === 'production') ? new UglifyJsPlugin() : function () {
+        //     (args.type === 'production') ? new UglifyJsPlugin() : function () {
         //     }
         // ],
         devtool: 'source-map',
         mode: 'development',
+        target: ['web', 'es5'],
     };
 };
 
@@ -76,19 +76,17 @@ async function jsHeader () {
 }
 
 async function sassTask () {
-    const task = src('./assets/stylesheets/**/*.sass'/*, {base: './'}*/)
-    .pipe(sourcemaps.init({ loadMaps: true }))
-    .pipe(sass({ indentedSyntax: true })).on('error', sass.logError)
-    .pipe(autoprefixer({ browsers: 'since 2000' }))
+    const task = src('./assets/stylesheets/**/*.sass', { sourcemaps: true }/*, {base: './'}*/)
+    .pipe(sass()).on('error', sass.logError)
+    .pipe(autoprefixer({ overrideBrowserslist: 'since 2000' }))
 
-    if (util.env.type === 'production') {
+    if (args.type === 'production') {
         task
         .pipe(cssUglify({compatibility: 'ie6'}))
     }
 
       task
-			.pipe(sourcemaps.write('./'))
-			.pipe(dest('./stylesheets'))
+			.pipe(dest('./stylesheets', { sourcemaps: './' }))
         .pipe(notify(getNotifyObject('sass')));
 }
 

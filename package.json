@@ -16,15 +16,15 @@
     "production": "cd public/ && node_modules/.bin/gulp --type=production js:header js:index js:menu sass remove:maps"
   },
   "dependencies": {
-    "body-parser": "^1.16.1",
+    "body-parser": "^1.20.9",
     "cookie-parser": "^1.4.3",
     "debug": "~2.6.0",
-    "express": "^4.14.1",
+    "express": "^4.22.3",
     "express-session": "^1.15.1",
-    "mongodb": "^3.6.3",
-    "morgan": "^1.7.0",
-    "multer": "^1.3.0",
-    "pug": "^3.0.0",
+    "mongodb": "^7.10.1",
+    "morgan": "^1.12.1",
+    "multer": "^2.5.0",
+    "pug": "^3.0.4",
     "serve-favicon": "^2.3.2"
   }
 }
