@@ -166,7 +166,7 @@ class DB extends MongoConnect
 			try
 			{
 				const { db, programCallback } = await this.connect();
-				const docs = db.collection(table)
+				const docs = await db.collection(table)
 							   .find(criteria)
 							   .sort(sort)
 							   .toArray();

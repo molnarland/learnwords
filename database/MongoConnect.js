@@ -1,5 +1,4 @@
 const mongo = require('mongodb');
-const assert = require('assert');
 
 class MongoConnect
 {
@@ -14,25 +13,24 @@ class MongoConnect
 	 */
 	connect ()
 	{
-		return new Promise((resolve) =>
+		return new Promise(async (resolve) =>
 		{
-			this.MongoClient.connect(this.url, (err, db) =>
+			try
 			{
-				if (err)
-				{
-					throw err;
-				}
-
-				assert.equal(null, err);
+				const client = await this.MongoClient.connect(this.url);
 
 				resolve({
-					db: db.db(),
+					db: client.db(),
 					programCallback: () =>
 					{
-						db.close();
+						client.close();
 					}
 				});
-			});
+			}
+			catch (e)
+			{
+				throw e;
+			}
 		});
 	}
 
@@ -42,7 +40,7 @@ class MongoConnect
      */
     objectId (id)
     {
-        return mongo.ObjectID(id);
+        return new mongo.ObjectId(id);
     }
 }
 
